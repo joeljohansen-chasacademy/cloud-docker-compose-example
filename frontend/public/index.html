@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Docker Compose Demo</title>
+    <!-- Load the tiny client-side script that talks to the backend -->
+    <script defer src="app.js"></script>
+    <style>
+      body {
+        font-family: system-ui, sans-serif;
+        margin: 2rem;
+        background: #f8fafc;
+      }
+      main {
+        max-width: 32rem;
+        padding: 2rem;
+        background: #fff;
+        border-radius: 0.75rem;
+        box-shadow: 0 0.75rem 2rem -1.5rem rgba(15, 23, 42, 0.6);
+      }
+      button {
+        margin-top: 1rem;
+        padding: 0.75rem 1rem;
+        font-size: 1rem;
+        border: none;
+        border-radius: 0.5rem;
+        cursor: pointer;
+        background: #2563eb;
+        color: #fff;
+      }
+      pre {
+        background: #f1f5f9;
+        padding: 0.75rem;
+        border-radius: 0.5rem;
+        min-height: 3rem;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Docker Compose Playground</h1>
+      <p>
+        Klicka på knapparna för att se hur frontend, backend och Postgres jobbar
+        tillsammans.
+      </p>
+
+      <section>
+        <h2>Backend</h2>
+        <button id="call-backend">Hämta /</button>
+        <pre id="backend-output">Ingen data än</pre>
+      </section>
+
+      <section>
+        <h2>Postgres</h2>
+        <button id="call-db">Hämta /db</button>
+        <pre id="db-output">Ingen data än</pre>
+        <form id="db-form">
+          <label for="message-input">Lägg till ett meddelande</label>
+          <div style="display: flex; gap: 0.5rem; margin-top: 0.5rem">
+            <input
+              id="message-input"
+              type="text"
+              placeholder="Skriv något..."
+              style="flex: 1; padding: 0.5rem"
+              required
+            />
+            <button type="submit">Spara</button>
+          </div>
+        </form>
+        <pre id="db-save-output"></pre>
+      </section>
+    </main>
+  </body>
+</html>
